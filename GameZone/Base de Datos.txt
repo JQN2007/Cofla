@@ -1,0 +1,35 @@
+CREATE DATABASE gamezone_db;
+USE gamezone_db;
+
+CREATE TABLE usuario (
+  id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(50),
+  email VARCHAR(100),
+  password VARCHAR(50)
+);
+
+CREATE TABLE juego (
+  id_juego INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100),
+  categoria VARCHAR(50),
+  precio DECIMAL(10,2),
+  stock INT
+);
+
+CREATE TABLE compra (
+  id_compra INT AUTO_INCREMENT PRIMARY KEY,
+  id_usuario INT,
+  fecha DATE,
+  total DECIMAL(10,2),
+  FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+);
+
+CREATE TABLE detalle_compra (
+  id_detalle INT AUTO_INCREMENT PRIMARY KEY,
+  id_compra INT,
+  id_juego INT,
+  cantidad INT,
+  subtotal DECIMAL(10,2),
+  FOREIGN KEY (id_compra) REFERENCES compra(id_compra),
+  FOREIGN KEY (id_juego) REFERENCES juego(id_juego)
+);

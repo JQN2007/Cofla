@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameZone</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo" onclick="scrollToSection('inicio')">GAME<span>ZONE</span></div>
+
+    <nav class="nav-desktop">
+      <a href="#inicio"  onclick="navClick(event,'inicio')">Inicio</a>
+      <a href="#juegos"  onclick="navClick(event,'juegos')">Juegos</a>
+      <a href="#ofertas" onclick="navClick(event,'ofertas')">Ofertas</a>
+      <a href="#ayuda"   onclick="navClick(event,'ayuda')">Ayuda</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="cart-btn" onclick="openCart()" aria-label="Abrir carrito">
+        🛒 Carrito
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="header-cta">Crear cuenta</button>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MENÚ MOBILE -->
+  <nav class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <a href="#inicio"  onclick="mobileNavClick(event,'inicio')">Inicio</a>
+    <a href="#juegos"  onclick="mobileNavClick(event,'juegos')">Juegos</a>
+    <a href="#ofertas" onclick="mobileNavClick(event,'ofertas')">Ofertas</a>
+    <a href="#ayuda"   onclick="mobileNavClick(event,'ayuda')">Ayuda</a>
+    <button class="mobile-cta" onclick="openCart(); closeMobileMenu()">🛒 Ver carrito</button>
+  </nav>
+
+  <!-- CARRITO DRAWER -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cart-drawer" role="dialog" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">🛒 Tu carrito</div>
+      <button class="cart-close" onclick="closeCart()" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items-list">
+      <!-- se genera por JS -->
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-val" id="cart-total">$0</span>
+      </div>
+      <p class="cart-note">
+        Los datos del carrito se guardan localmente. Al hacer checkout se enviará la orden al servidor PHP con id_usuario, id_juego, cantidad y subtotal.
+      </p>
+      <button class="btn-checkout" onclick="checkout()">Confirmar compra</button>
+      <button class="btn-clear-cart" onclick="clearCart()">Vaciar carrito</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ INICIO / HERO ══ -->
+  <section id="inicio">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">▸ Tienda online · Argentina</div>
+      <h1>
+        <span class="line-cyan">JUEGA</span>
+        <span class="line-white">AL</span>
+        <span class="line-pink">MÁXIMO</span>
+      </h1>
+      <p>Los mejores títulos digitales al mejor precio.<br>Descarga instantánea · Soporte 24/7 · Pagos en pesos.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToSection('juegos')">Ver catálogo</button>
+        <button class="btn-secondary" onclick="scrollToSection('ofertas')">Ver ofertas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-num">+5.000</div>
+      <div class="stat-label">Juegos disponibles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">200K</div>
+      <div class="stat-label">Jugadores activos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Soporte técnico</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">99%</div>
+      <div class="stat-label">Clientes satisfechos</div>
+    </div>
+  </div>
+
+  <!-- ══ JUEGOS ══ -->
+  <section id="juegos">
+    <div class="section-header">
+      <div class="section-eyebrow">◆ Novedades destacadas</div>
+      <h2 class="section-title">Juegos <span>top</span> del momento</h2>
+    </div>
+    <div class="cards-grid" id="cards-grid">
+      <!-- generado por JS desde el array de juegos -->
+    </div>
+  </section>
+
+  <!-- ══ OFERTAS ══ -->
+  <div id="ofertas">
+    <div>
+      <div class="promo-label">⚡ Oferta de la semana</div>
+      <div class="promo-title">Hasta <span>50% OFF</span> en RPGs</div>
+      <div class="promo-sub">Solo hasta el domingo — Stock limitado</div>
+    </div>
+    <button class="btn-primary" onclick="scrollToSection('juegos')">Ver juegos en oferta</button>
+  </div>
+
+  <!-- ══ AYUDA / FAQ ══ -->
+  <section id="ayuda">
+    <div class="section-header">
+      <div class="section-eyebrow">◆ Soporte</div>
+      <h2 class="section-title">Preguntas <span>frecuentes</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Cómo funciona el pago? <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Aceptamos pagos en pesos argentinos mediante transferencia bancaria, MercadoPago y tarjetas de crédito/débito. El proceso es 100% seguro.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Cuándo recibo mi juego? <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">La entrega es instantánea. Una vez confirmado el pago, recibís el código o acceso en tu email en menos de 5 minutos.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Puedo comprar sin cuenta registrada? <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Por ahora necesitás crear una cuenta para guardar tu historial de compras y acceder a las ofertas exclusivas para miembros.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          ¿Hacen reembolsos? <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Sí, tenemos una política de reembolso de 7 días si el producto presenta problemas técnicos. No aplicamos reembolsos por arrepentimiento de compra.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">GAME<span>ZONE</span></div>
+    <div class="footer-links">
+      <a href="#inicio"  onclick="navClick(event,'inicio')">Inicio</a>
+      <a href="#juegos"  onclick="navClick(event,'juegos')">Juegos</a>
+      <a href="#ofertas" onclick="navClick(event,'ofertas')">Ofertas</a>
+      <a href="#ayuda"   onclick="navClick(event,'ayuda')">Ayuda</a>
+    </div>
+    <div class="footer-copy">© 2026 GameZone · PHP + MySQL</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
